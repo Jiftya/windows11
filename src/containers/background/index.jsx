@@ -61,6 +61,9 @@ export const BootScreen = (props) => {
             <circle cx="8px" cy="8px" r="7px"></circle>
           </svg>
         </div>
+        <div className="mt-8 text-center text-lg text-gray-300">
+          Modded by Cosmos+
+        </div>
       </div>
     </div>
   );
