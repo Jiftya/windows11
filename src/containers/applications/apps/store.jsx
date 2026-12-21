@@ -47,7 +47,13 @@ export const MicroStore = () => {
               <div className="flex flex-wrap gap-6 mt-8">
                 {items.map((item) => (
                   <div key={item.name} className="flex flex-col items-center">
-                    <Image className="rounded" w={80} src={item.icon} ext />
+                    <Image className="rounded" w={80} src={
+                        item.icon.includes("http")
+                          ? item.icon
+                          : `img/icon/${item.icon}.png`
+                      }
+                      ext
+                    />
                     <div className="text-sm font-semibold mt-2">
                       {item.name}
                     </div>

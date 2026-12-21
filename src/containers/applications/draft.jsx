@@ -45,3 +45,5 @@ export const IFrame = (props) => {
     </div>
   );
 };
+
+export { Browser } from "./apps/orbit";

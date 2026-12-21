@@ -1,0 +1,104 @@
+.orbit {
+  button:disabled {
+    opacity: 0.35;
+  }
+
+  .orbitTabs {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 8px;
+    background: #26194a;
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .orbitTab {
+    display: flex;
+    flex: 0 1 180px;
+    min-width: 0;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #3b2b6b;
+    cursor: pointer;
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    &[data-on="true"] {
+      background: #ff7a59;
+      color: #1d1238;
+    }
+  }
+
+  .orbitAdd {
+    width: 26px;
+    font-size: 18px;
+  }
+
+  .orbitBar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 10px;
+    background: #efecf8;
+    color: #26194a;
+
+    input {
+      flex: 1;
+      padding: 4px 14px;
+      border: 2px solid #c9bfe8;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+  }
+
+  .orbitPages {
+    position: relative;
+    flex: 1;
+    background: #fff;
+  }
+
+  .orbitPage {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+
+    &[data-on="true"] {
+      visibility: visible;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .orbitHome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    height: 100%;
+    background: linear-gradient(160deg, #26194a, #4b3a86);
+    color: #fff;
+
+    h1 {
+      font-size: 42px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 60%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: #1d1238;
+    }
+  }
+}
