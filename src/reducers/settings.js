@@ -17,7 +17,7 @@ const defState = {
     },
   },
   person: {
-    name: "Blue Edge",
+    name: "Cosmos",
     theme: "light",
     color: "blue",
   },
