@@ -13,12 +13,21 @@ const defState = {
   audio: 3,
 };
 
+const savePins = (state, apps) => {
+  localStorage.setItem("taskbar", JSON.stringify(apps.map((x) => x.name)));
+  return { ...state, apps };
+};
+
 const taskReducer = (state = defState, action) => {
   switch (action.type) {
     case "TASKADD":
-      return state;
+      if (state.apps.some((x) => x.icon == action.payload.icon)) return state;
+      return savePins(state, [...state.apps, action.payload]);
     case "TASKREM":
-      return state;
+      return savePins(
+        state,
+        state.apps.filter((x) => x.icon != action.payload),
+      );
     case "TASKCEN":
       return {
         ...state,

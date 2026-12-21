@@ -58,7 +58,9 @@ if (desktop.includes("Buy me a coffee") === false) {
   desktop.push("Buy me a coffee");
 }
 
-export const taskApps = icons.filter((x) => taskbar.includes(x.name));
+export const taskApps = icons
+  .filter((x) => taskbar.includes(x.name))
+  .sort((a, b) => taskbar.indexOf(a.name) - taskbar.indexOf(b.name));
 
 export const desktopApps = icons
   .filter((x) => desktop.includes(x.name))

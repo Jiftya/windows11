@@ -51,6 +51,15 @@ export const deskHide = (payload, menu) => {
   store.dispatch({ type: "MENUCHNG", payload: tmpMenu });
 };
 
+export const pinTask = (_, menu) => {
+  const app = store.getState().apps[menu.dataset.taskapp];
+  store.dispatch({ type: "TASKADD", payload: app });
+};
+
+export const unpinTask = (_, menu) => {
+  store.dispatch({ type: "TASKREM", payload: menu.dataset.taskapp });
+};
+
 export const changeSort = (sort, menu) => {
   var tmpMenu = { ...menu };
   tmpMenu.menus.desk[1].opts[0].dot = false;

@@ -15,12 +15,24 @@ const defState = {
       secwid: "120px",
       ispace: false, // show the space for icons in menu
     },
+    taskpin: {
+      width: "220px",
+      secwid: "120px",
+      ispace: false,
+    },
+    taskunpin: {
+      width: "220px",
+      secwid: "120px",
+      ispace: false,
+    },
     app: {
       width: "310px",
       secwid: "200px",
     },
   },
   menus: {
+    taskpin: [{ name: "Pin to taskbar", action: "pinTask" }],
+    taskunpin: [{ name: "Unpin from taskbar", action: "unpinTask" }],
     desk: [
       {
         name: "View",

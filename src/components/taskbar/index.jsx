@@ -9,12 +9,11 @@ const Taskbar = () => {
     return state.taskbar;
   });
   const apps = useSelector((state) => {
-    var tmpApps = { ...state.apps };
-    for (var i = 0; i < state.taskbar.apps.length; i++) {
-      tmpApps[state.taskbar.apps[i].icon].task = true;
-    }
-    return tmpApps;
+    return state.apps;
   });
+  // skip pinned apps that have since been uninstalled
+  const pinned = tasks.apps.filter((x) => apps[x.icon]);
+  const pinnedIcons = pinned.map((x) => x.icon);
   const dispatch = useDispatch();
 
   const showPrev = (event) => {
@@ -82,14 +81,15 @@ const Taskbar = () => {
                 click="WIDGTOGG"
               />
             ) : null}
-            {tasks.apps.map((task, i) => {
+            {pinned.map((task) => {
               var isHidden = apps[task.icon].hide;
               var isActive = apps[task.icon].z == apps.hz;
               return (
                 <div
-                  key={i}
+                  key={task.icon}
                   onMouseOver={(!isActive && !isHidden && showPrev) || null}
                   value={task.icon}
+                  data-taskapp={task.icon}
                 >
                   <Icon
                     className="tsIcon"
@@ -109,12 +109,13 @@ const Taskbar = () => {
               }
               return key != "hz" &&
                 key != "undefined" &&
-                !apps[key].task &&
+                !pinnedIcons.includes(apps[key].icon) &&
                 !apps[key].hide ? (
                 <div
                   key={i}
                   onMouseOver={(!isActive && showPrev) || null}
                   value={apps[key].icon}
+                  data-taskapp={apps[key].icon}
                 >
                   <Icon
                     className="tsIcon"
