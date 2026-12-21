@@ -16,7 +16,6 @@ export const EdgeMenu = () => {
     "https://www.youtube.com/embed/m0EHSoZzHEA": "Youtube",
     "https://blueedge.me": "blueedge",
     "https://andrewstech.me": "\nandrewstech",
-    "https://blueedge.me/unescape": "Unescape",
     "https://win11.blueedge.me": "Inception",
     "https://bluelab.blueedge.me": "BlueLab",
     "https://othello.blueedge.me": "Othello",
