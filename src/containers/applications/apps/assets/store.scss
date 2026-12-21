@@ -317,6 +317,7 @@
 }
 
 .wnstore {
+  color: var(--dark-txt);
   .msLayout {
     display: flex;
     width: 100%;
@@ -325,6 +326,7 @@
   }
   button {
     cursor: pointer;
+    color: inherit;
   }
   .msNav {
     display: flex;
@@ -425,7 +427,7 @@
     padding: 6px 26px;
     border-radius: 4px;
     background: var(--clrPrm);
-    color: #fff;
+    color: var(--alt-txt);
     font-size: 13px;
   }
   .msEmpty {
