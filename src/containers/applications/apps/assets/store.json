@@ -2,6 +2,7 @@
   {
     "name": "Orbit",
     "icon": "orbit",
+    "about": "A tabbed web browser with a space-themed new tab page.",
     "type": "app",
     "data": {
       "type": "Browser"

@@ -10,9 +10,21 @@ const toUrl = (text) => {
   return "https://www.bing.com/search?q=" + encodeURIComponent(q);
 };
 
+const links = [
+  ["Bing", "https://www.bing.com"],
+  ["Wikipedia", "https://www.wikipedia.org"],
+  ["Archive", "https://archive.org"],
+];
+
 let nextId = 1;
 // url "" is the new tab page
-const newTab = () => ({ id: nextId++, history: [""], pos: 0, text: "", load: 0 });
+const newTab = () => ({
+  id: nextId++,
+  history: [""],
+  pos: 0,
+  text: "",
+  load: 0,
+});
 
 export const Browser = (props) => {
   const wnapp = useSelector((state) => state.apps[props.icon]);
@@ -125,13 +137,33 @@ export const Browser = (props) => {
                 ></iframe>
               ) : (
                 <div className="orbitHome">
-                  <h1>Orbit</h1>
+                  <div className="orbitHero">
+                    <i className="wave" />
+                    <i className="ring r1" />
+                    <i className="ring r2" />
+                    <i className="ring r3" />
+                    <i className="core" />
+                    <h1>Orbit</h1>
+                  </div>
                   <input
                     value={t.text}
                     onChange={(e) => update({ text: e.target.value })}
                     onKeyDown={submit}
                     placeholder="Where to?"
                   />
+                  <div className="orbitTiles">
+                    {links.map(([name, url]) => (
+                      <button
+                        key={name}
+                        onClick={() =>
+                          go(t.pos + 1, [...t.history.slice(0, t.pos + 1), url])
+                        }
+                      >
+                        <b>{name[0]}</b>
+                        {name}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
